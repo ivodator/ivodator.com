@@ -297,3 +297,13 @@ article a:hover { color: var(--muted); border-color: var(--muted); }
 
 /* Markdown wraps quotes in a paragraph: let it take the quote's size */
 article blockquote p { font: inherit; letter-spacing: inherit; line-height: inherit; margin: 0; }
+
+/* Link inside the line under the headline: same grey, thin underline, black on hover */
+.hero-sub a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color .2s ease;
+}
+.hero-sub a:hover { color: var(--ink); }
