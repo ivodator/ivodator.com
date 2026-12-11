@@ -1,0 +1,24 @@
+---
+layout: default
+---
+  <div class="page-head grid">
+    <div class="l meta-line mono">{{ page.date | date: "%b %-d, %Y" }} · {{ content | number_of_words | divided_by: 200 | plus: 1 }} min</div>
+    <div class="r"><h1>{{ page.title }}</h1></div>
+  </div>
+
+  <article class="grid">
+    <div class="rt">
+{{ content }}
+    </div>
+  </article>
+
+  <div class="next grid">
+    <div class="l mono">Next</div>
+    <div class="r">
+      {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }} <span>→</span></a>
+      {% else %}
+      <a href="{{ '/' | relative_url }}#thoughts">All thoughts <span>→</span></a>
+      {% endif %}
+    </div>
+  </div>

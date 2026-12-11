@@ -1,0 +1,52 @@
+---
+layout: default
+---
+  <div class="hero-wrap">
+    <h1 class="hero">I help good products find their people.</h1>
+    <p class="hero-sub">A career in sales enablement, distribution and strategy. Lately, <span class="nowrap">short-form</span> video for cybersecurity and AI.</p>
+  </div>
+
+  {% comment %} Thoughts: only shows once there is at least one published post in _posts {% endcomment %}
+  {% if site.posts.size > 0 %}
+  <section id="thoughts">
+    <div class="label mono">Thoughts</div>
+    <div class="body">
+      <p class="section-note">Notes on what I'm learning.</p>
+      <ul class="posts">
+        {% for post in site.posts %}
+        <li><a href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%b %-d, %Y" }}</time><span class="t">{{ post.title }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% comment %} Work: only shows once there is at least one published project in _work {% endcomment %}
+  {% if site.work.size > 0 %}
+  {% assign projects = site.work | sort: "year" | reverse %}
+  <section id="work">
+    <div class="label mono">Work</div>
+    <div class="body">
+      <ul class="projects">
+        {% for p in projects %}
+        <li><a href="{{ p.url | relative_url }}">
+          <span class="name">{{ p.title }}</span>
+          {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+          <span class="meta">{{ p.year }} →</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="about" class="about">
+    <div class="label mono">Contact</div>
+    <div class="body">
+      <p>Always happy to talk about ideas, work, or anything on this page.</p>
+      <div class="contact">
+        <a href="mailto:hello@ivodator.com">hello@ivodator.com</a>
+        <a href="https://www.linkedin.com/in/ivodator">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>

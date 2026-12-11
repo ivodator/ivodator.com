@@ -1,0 +1,61 @@
+---
+layout: default
+---
+  <div class="page-head grid">
+    <div class="l kicker mono">Work</div>
+    <div class="r">
+      <h1>{{ page.title }}</h1>
+      {% if page.summary %}<p class="sub">{{ page.summary }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="facts">
+    <dl>
+      {% if page.role %}<div><dt class="mono">Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.year %}<div><dt class="mono">Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
+      {% if page.client %}<div><dt class="mono">For</dt><dd>{{ page.client }}</dd></div>{% endif %}
+      {% if page.link %}<div><dt class="mono">Link</dt><dd><a href="{{ page.link }}">{{ page.link_text | default: "View ↗" }}</a></dd></div>{% endif %}
+    </dl>
+  </div>
+
+  {% if page.problem %}
+  <div class="block grid">
+    <div class="l mono">Problem</div>
+    <div class="r">{{ page.problem | markdownify }}</div>
+  </div>
+  {% endif %}
+
+  {% if page.approach %}
+  <div class="block grid">
+    <div class="l mono">Approach</div>
+    <div class="r">{{ page.approach | markdownify }}</div>
+  </div>
+  {% endif %}
+
+  {% if page.result %}
+  <div class="block grid">
+    <div class="l mono">Result</div>
+    <div class="r"><p class="outcome">{{ page.result }}</p></div>
+  </div>
+  {% endif %}
+
+  {% assign extra = content | strip %}
+  {% if extra != "" %}
+  <div class="block grid">
+    <div class="l mono">More</div>
+    <div class="r">{{ content }}</div>
+  </div>
+  {% endif %}
+
+  <div class="next grid">
+    <div class="l mono">Next</div>
+    <div class="r">
+      {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} <span>→</span></a>
+      {% elsif page.previous %}
+      <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }} <span>→</span></a>
+      {% else %}
+      <a href="{{ '/' | relative_url }}#work">All work <span>→</span></a>
+      {% endif %}
+    </div>
+  </div>

@@ -1,0 +1,25 @@
+# Site settings. You shouldn't need to change anything here.
+title: Ivo Dator
+description: Sales enablement, distribution and strategy. Thoughts and work.
+url: https://ivodator.com
+baseurl: ""
+markdown: kramdown
+
+# Thoughts live at ivodator.com/thoughts/<name>/
+permalink: /thoughts/:title/
+
+# Work is its own folder (_work) and lives at ivodator.com/work/<name>/
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+
+# Every file in _posts uses the article design, every file in _work the project design.
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: work }
+    values: { layout: project }
+
+exclude:
+  - README.md
